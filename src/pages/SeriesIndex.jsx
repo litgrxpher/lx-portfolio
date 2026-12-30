@@ -17,6 +17,13 @@ const months = [
 ]
 
 function dateRank(value) {
+  const exactDate = value.match(/^(?:(\d{1,2})(?:st|nd|rd|th)?\s+)?([a-z]+)\s+(\d{4})$/i)
+  if (exactDate) {
+    const day = exactDate[1] ? Number(exactDate[1]) : 1
+    const month = months.indexOf(exactDate[2].toLowerCase())
+    if (month !== -1) return Number(exactDate[3]) * 372 + month * 31 + day
+  }
+
   const monthYear = value.match(/^([a-z]+)\s+(\d{4})$/i)
   if (monthYear) {
     const month = months.indexOf(monthYear[1].toLowerCase())
